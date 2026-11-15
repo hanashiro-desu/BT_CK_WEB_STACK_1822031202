@@ -1,0 +1,26 @@
+# Thư viện
+node_modules/
+
+# Biến môi trường
+.env
+.env.*
+!.env.example
+
+# Build
+dist/
+build/
+
+# File người dùng tải lên
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Khác
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+
+# Báo cáo độ bao phủ của Jest
+coverage/
+server/coverage/

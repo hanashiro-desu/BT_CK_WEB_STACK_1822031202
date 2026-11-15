@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* dark theme: đảo ngược thang màu slate (50 = nền tối, 900 = chữ sáng)
+   để không phải sửa class trong từng component */
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-slate-50: #0d1326;
+  --color-slate-100: #151c33;
+  --color-slate-200: #232c49;
+  --color-slate-300: #34405f;
+  --color-slate-400: #6b7799;
+  --color-slate-500: #919bba;
+  --color-slate-600: #aab3cd;
+  --color-slate-700: #c5cce0;
+  --color-slate-800: #dde2ef;
+  --color-slate-900: #f1f4fb;
+  --color-slate-950: #ffffff;
+  --color-surface: #111833;
+
+  /* animation */
+  --animate-fade-up: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-slide-in-left: slide-in-left 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-scale-in: scale-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in-right: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-gradient: gradient-pan 10s ease-in-out infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-grow: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(110%); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to { transform: none; }
+  }
+  @keyframes gradient-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(0, -18px, 0) scale(1.04); }
+  }
+  @keyframes grow-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-120%) skewX(-20deg); }
+    to { transform: translateX(220%) skewX(-20deg); }
+  }
+  @keyframes aurora {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(4%, 3%, 0) rotate(8deg); }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    min-height: 100vh;
+  }
+  /* mấy vùng màu mờ chạy chậm phía sau nền */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(38rem 26rem at 15% 10%, rgb(20 184 166 / 0.26), transparent 65%),
+      radial-gradient(34rem 24rem at 90% 15%, rgb(6 182 212 / 0.20), transparent 65%),
+      radial-gradient(40rem 28rem at 60% 95%, rgb(14 165 233 / 0.16), transparent 65%);
+    animation: aurora 22s ease-in-out infinite;
+  }
+  ::selection {
+    background: rgb(45 212 191 / 0.40);
+    color: #fff;
+  }
+  * {
+    scrollbar-color: #34405f transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50
+      disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-teal-500 via-cyan-500 to-sky-500 bg-[length:200%_100%] text-white
+      shadow-lg shadow-teal-500/30 hover:bg-[position:100%_0] hover:shadow-xl hover:shadow-cyan-500/40;
+    transition-property: transform, box-shadow, background-position;
+    transition-duration: 300ms;
+  }
+  /* hiệu ứng vệt sáng khi hover nút chính */
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  .btn-primary:hover::after {
+    animation: shimmer 0.8s ease-out;
+  }
+  .btn-outline {
+    @apply border border-slate-300/70 bg-white/5 text-slate-800 backdrop-blur hover:border-teal-400/60 hover:bg-white/10 hover:text-slate-950;
+  }
+  .btn-danger {
+    @apply border border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:text-red-200;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-300/70 bg-slate-100/80 px-3.5 py-2.5 text-sm text-slate-900 transition duration-200
+      placeholder:text-slate-400 hover:border-slate-400/70 focus:border-teal-400 focus:bg-slate-100 focus:ring-4 focus:ring-teal-500/25 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .card {
+    @apply rounded-2xl border border-white/[0.07] bg-surface/75 shadow-xl shadow-black/25 backdrop-blur-xl;
+  }
+  .th {
+    @apply px-4 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase;
+  }
+  .td {
+    @apply px-4 py-3.5 align-top text-sm;
+  }
+  tbody tr {
+    @apply transition-colors duration-150 hover:bg-white/[0.03];
+  }
+
+  /* các item con hiện lần lượt */
+  .stagger > * {
+    @apply animate-fade-up;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger > *:nth-child(6) { animation-delay: 300ms; }
+  .stagger > *:nth-child(7) { animation-delay: 360ms; }
+  .stagger > *:nth-child(8) { animation-delay: 420ms; }
+  .stagger > *:nth-child(n + 9) { animation-delay: 480ms; }
+}
+
+/* máy bật giảm chuyển động thì tắt animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
