@@ -1,0 +1,40 @@
+# CI: tự động chạy kiểm thử backend và build frontend mỗi khi push / tạo Pull Request
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  server-test:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+        working-directory: server
+      - run: npm test
+        working-directory: server
+        env:
+          JWT_SECRET: khoa-bi-mat-chi-dung-cho-ci
+          MONGO_URI_TEST: mongodb://127.0.0.1:27017/online_classroom_test
+
+  client-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+        working-directory: client
+      - run: npm run build
+        working-directory: client
